@@ -83,6 +83,11 @@ networkPolicy:
   dnsPodLabels: {k8s-app: kube-dns}
   # OIDC discovery/JWKS. Restrict to your gateway/IdP CIDRs where stable.
   httpsEgressCidrs: [0.0.0.0/0]
+  # Explicit acknowledgment: permit a prefix-length-0 CIDR in httpsEgressCidrs
+  # (any address, including 0.0.0.0/0, ::/0, and zero-padded forms).
+  # Required on the default OIDC path when a /0 prefix is present.
+  # Catalog and search still reject unrestricted CIDRs even when this is true.
+  unrestrictedHttpsEgressAccepted: false
   # Include the HTTPS ports used by your issuer's discovery and JWKS endpoints.
   httpsEgressPorts: [443]
   # Required for external PostgreSQL; use database subnets, never the whole Internet.
