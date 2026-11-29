@@ -183,6 +183,12 @@
 {{- if or .Values.search.bindings .Values.search.credentials -}}{{- fail "Search bindings and credentials require search.enabled=true" -}}{{- end -}}
 {{- end -}}
 
+{{- if .Values.networkPolicy.enabled -}}
+{{- if and (include "dataslate.httpsEgressHasPrefixZero" .Values.networkPolicy.httpsEgressCidrs) (not .Values.networkPolicy.unrestrictedHttpsEgressAccepted) -}}
+{{- fail "networkPolicy.httpsEgressCidrs must not include a CIDR with prefix length 0 (for example 0.0.0.0/0 or ::/0) on the default OIDC path; restrict to your issuer's discovery/JWKS destinations, or set networkPolicy.unrestrictedHttpsEgressAccepted=true after explicit review" -}}
+{{- end -}}
+{{- end -}}
+
 {{- if .Values.sylon.enabled -}}
 {{- $root := . -}}
 {{- $credentials := dict -}}{{- range .Values.sylon.credentials -}}{{- if hasKey $credentials .id -}}{{- fail "Sylon credential IDs must be unique" -}}{{- end -}}{{- $_ := set $credentials .id true -}}{{- end -}}

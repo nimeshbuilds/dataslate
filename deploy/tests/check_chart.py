@@ -151,6 +151,8 @@ def main():
     check_search_chart(run, external_args, managed_args)
     from check_sylon_chart import check_sylon_chart
     check_sylon_chart(run, external_args, managed_args)
+    from check_https_egress_chart import check_https_egress_chart
+    check_https_egress_chart(run, external_args)
 
     # Native ClusterIP/no ingress profile must be usable without exposing the workspace.
     docs = list(yaml.safe_load_all(run([*external_args, "--set", "ingress.enabled=false"])))

@@ -36,4 +36,6 @@ networkPolicy:
     # ALB is outside Kubernetes; replace with ALB subnet CIDRs and enforce SGs too.
     - ipBlock: {cidr: 10.10.0.0/24}
     - ipBlock: {cidr: 10.10.1.0/24}
+  # OIDC discovery/JWKS. Replace with your issuer's destinations; never a /0 prefix.
+  httpsEgressCidrs: [10.40.0.12/32]
   postgresEgressCidrs: [10.20.0.0/24, 10.20.1.0/24]

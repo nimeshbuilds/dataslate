@@ -12,3 +12,8 @@ The existing operator owns database Pods/PVCs. Qualify backup/restore before pro
 Inspect rollout, migration Job and /readyz before permitting user traffic.
 Register the exact HTTPS /auth/callback URI with your OIDC provider.
 See deploy/README.md for prerequisite ownership and acceptance tests.
+{{- if and .Values.networkPolicy.enabled (include "dataslate.httpsEgressHasPrefixZero" .Values.networkPolicy.httpsEgressCidrs) .Values.networkPolicy.unrestrictedHttpsEgressAccepted }}
+
+WARNING: networkPolicy.httpsEgressCidrs includes a CIDR with prefix length 0 (for example 0.0.0.0/0 or ::/0), and networkPolicy.unrestrictedHttpsEgressAccepted is true.
+This permits unrestricted HTTPS egress from DataSlate workloads for OIDC discovery/JWKS. Restrict to your issuer's destinations as soon as they are stable. Catalog and search still reject this configuration.
+{{- end }}

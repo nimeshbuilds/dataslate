@@ -389,3 +389,12 @@ affinity:
       {{- end }}
 {{- end }}
 {{- end -}}
+{{- define "dataslate.httpsEgressHasPrefixZero" -}}
+{{- range . -}}
+{{- $parts := splitList "/" (toString .) -}}
+{{- if ge (len $parts) 2 -}}
+{{- $prefix := last $parts -}}
+{{- if and (regexMatch "^[0-9]+$" $prefix) (eq (atoi $prefix) 0) -}}true{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
